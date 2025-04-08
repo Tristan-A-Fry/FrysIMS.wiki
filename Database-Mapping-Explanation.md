@@ -13,3 +13,26 @@
 * Only Admins / DB managers can add / edit stock 
 * Materials are consumed by project needs
 * This is the warehouse
+
+# Project Table
+### Relationships 
+* CreatedByUserId (FK) -> `ApplicationUser`
+* 1 to many with `ProjectMaterial> project needs multiple type of materials
+### Purpose
+* Track lifecycle of a project
+* Project managers can only edit their own projects, but can view all
+* Budget must reflect the cost of assigned materials 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
