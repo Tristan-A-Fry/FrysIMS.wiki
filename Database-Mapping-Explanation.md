@@ -23,10 +23,29 @@
 * Project managers can only edit their own projects, but can view all
 * Budget must reflect the cost of assigned materials 
 
+# Project Material Table
+### What it is 
+A join table connecting `Project` and `Stock`
+* What material was used
+* How much
+* At what price 
+### Relationships
+* ProjectId (fk) -> `Project`
+* StockId (fk) -> `Stock`
+* 1 to many with `MaterialLocation`
 
+### Purpose
+* Record exactly how many units of what material were consumed per project
+* Capture historical price per unit with `UnitCistSnapshot` for accurate budget tracking
+* Supports budget calculations like `TotalCost = QuantityUsed * UnitCostSnapshot`
+* Almost like a receipt 
 
-
-
+# Material Location Table
+### What it is
+Tracks status updated for a material assigned to a project. Only inventory specialists can modify this
+### Relationships
+* ProjectMaterialId (fk) -> `ProjectMaterial`
+* UpdatedByUserId (fk) -> `ApplicationUser` 
 
 
 
